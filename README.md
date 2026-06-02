@@ -8,7 +8,7 @@ A análise investiga como diferenças culturais regionais e estratégias corpora
 
 ##  Acesse o Dashboard
 
-**[Clique aqui para abrir o app](https://share.streamlit.io/kzini/videogames_sales/main/app.py)**
+**[Clique aqui para abrir o app](https://gen7-videogames-sales.streamlit.app/)**
 
 ---
 
@@ -101,8 +101,7 @@ streamlit run app.py
 
 O dashboard está disponível em:
 
-**[Abrir app](https://app.streamlit.app)** - O link será atualizado aqui após o deploy.
-
+**[Abrir app](https://gen7-videogames-sales.streamlit.app/)**
 ---
 
 ## Principais Insights
