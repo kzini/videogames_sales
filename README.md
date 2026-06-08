@@ -1,3 +1,8 @@
+![Python](https://img.shields.io/badge/Python-3.10-blue)
+![Pandas](https://img.shields.io/badge/Pandas-2.2-green)
+[![Deploy](https://img.shields.io/badge/🚀_Streamlit-Live-success)](https://gen7-videogames-sales.streamlit.app/)
+![API](https://img.shields.io/badge/API-IGDB-orange)
+
 # Análise de vendas da 7ª geração de videogames
 
 Dashboard interativo de análise comparativa de vendas de jogos da sétima geração de consoles: **Xbox 360**, **PlayStation 3** e **Nintendo Wii**.
