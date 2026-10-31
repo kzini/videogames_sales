@@ -30,7 +30,8 @@ videogames_sales/
 │   └── visualization.py      # Funções customizadas de plot com Matplotlib
 │
 ├── notebooks/
-│   └── data_cleaning.ipynb   # ETL completo: limpeza, transformação e preparação dos dados
+│   ├── data_cleaning.ipynb   # ETL completo: limpeza, transformação e preparação dos dados
+│   └── videogames_sales.ipyn
 │
 ├── data/
 │   ├── vg_clean_data.csv     # Dataset limpo e processado (saída do ETL)
