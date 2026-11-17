@@ -7,7 +7,7 @@
 
 Dashboard interativo de análise comparativa de vendas de jogos da sétima geração de consoles: **Xbox 360**, **PlayStation 3** e **Nintendo Wii**.
 
-A análise investiga como diferenças culturais regionais e estratégias corporativas influenciaram o desempenho comercial das plataformas ao longo da geração.
+A análise investiga como diferenças nos padrões de consumo regionais e estratégias das empresas se refletem no desempenho comercial das plataformas ao longo da geração.
 
 ---
 
@@ -31,7 +31,7 @@ videogames_sales/
 │
 ├── notebooks/
 │   ├── data_cleaning.ipynb   # ETL completo: limpeza, transformação e preparação dos dados
-│   └── videogames_sales.ipyn
+│   └── videogames_sales.ipynb
 │
 ├── data/
 │   ├── vg_clean_data.csv     # Dataset limpo e processado (saída do ETL)
@@ -47,8 +47,8 @@ videogames_sales/
 ## Pipeline de dados
 
 ### 1. Coleta
-- **Fonte**: Dataset público [Video Game Sales](https://www.kaggle.com/datasets/gregorut/videogamesales) (VGChartz).
-- **Foco**: Filtragem para 7ª geração (PS3, Xbox 360, Wii).
+- **Fonte**: Dataset público  do VGChartz.
+- **Foco**: Filtragem para 7ª geração (Playstation 3, Xbox 360, Wii).
 
 ### 2. Tratamento de duplicatas (`data_cleaning.py`)
 - Remoção de duplicatas exatas por plataforma;
@@ -56,17 +56,34 @@ videogames_sales/
 - Agregação de registros fragmentados por região.
 
 ### 3. Imputação de dados faltantes
-- **Ano de lançamento**: Busca automatizada via **API IGDB** para 70 títulos; mapeamento manual para 10 casos remanescentes.
+- **Ano de lançamento**: Busca automatizada via **API IGDB** para complementar 70 títulos ausentes. A consulta é realizada pelo título do jogo, retornando até 3 resultados. O código seleciona o primeiro resultado com `first_release_date` válido entre 2005 e 2016, sem validação adicional de edição ou plataforma. Para 10 títulos não identificados pela busca automatizada, foi realizado preenchimento manual.
+
 - **Publisher**: 5 valores nulos preenchidos manualmente com referências oficiais.
-- **Classificação etária**: Ausências mantidas, devido as diferenças entre sistemas ESRB (Ocidente) e CERO (Japão).
+- **Classificação etária**: Valores ausentes mantidos sem imputação, considerando as diferenças entre os sistemas de classificação ESRB (América do Norte) e CERO (Japão).
 
 ### 4. Correções manuais
-- *Kinect Adventures!* corrigido de `Wii` → `X360`.
-- *FIFA Soccer 13* corrigido de `Action` → `Sports`.
-- Normalização de `critic_score` para escala 0–10.
+
+| Jogo | Campo | Valor original | Valor corrigido |
+|---|---|---|---|
+| *Kinect Adventures!* | Plataforma | Wii | X360 |
+| *FIFA Soccer 13* | Gênero | Action | Sports |
+
+- **critic_score**: Normalização dos valores para a escala de 0 a 10.
 
 ### 5. Exportação
 - Dataset final exportado para `data/vg_clean_data.csv` e consumido pelo dashboard Streamlit.
+
+---
+
+## Limitações dos dados
+
+Os dados de vendas utilizados neste projeto são estimativas da VGChartz referentes ao mercado de mídia física e não contemplam integralmente as vendas digitais.
+
+Além disso, por se tratarem de estimativas, os valores podem diferir dos números efetivos de vendas.
+
+Essa limitação deve ser considerada na interpretação dos resultados, especialmente nas comparações entre regiões e plataformas. Como a distribuição digital ganhou relevância ao longo da geração, a ausência dessas vendas pode tornar as estimativas menos representativas do desempenho comercial total dos jogos, sobretudo nos anos finais do período analisado.
+
+Portanto, as análises representam padrões observados nas estimativas de vendas físicas disponíveis na base, não necessariamente o desempenho comercial total dos jogos.
 
 ---
 
